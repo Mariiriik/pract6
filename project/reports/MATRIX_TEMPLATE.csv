@@ -1,15 +1,78 @@
-Компонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство
-button;primary;default;light;1440;;;;;
-button;primary;focus-visible;dark;375;;;;;
-button;danger;hover;light;768;;;;;
-button;secondary;disabled;dark;320;;;;;
-field;email;untouched-invalid;light;1440;;;;;
-field;email;invalid-after-blur;dark;375;;;;;
-card;featured;long-text;light;320;;;;;
-card;default;nested-alert;dark;375;;;;;
-tag;danger;static;light;375;;;;;
-alert;warning;dark-contrast;dark;375;;;;;
-switch;enabled;keyboard-space;light;375;;;;;
-switch;disabled;tab-skip;dark;375;;;;;
-dialog;open;modal-focus;light;1024;;;;;
-dialog;closed;escape-focus-return;dark;375;;;;;
+﻿Компонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство
+button;primary;default;light;1440;Фон primary = токен accent (#3659d9), одинаков везде;FAIL: bg=rgb(41, 57, 168);OK: bg=rgb(54, 89, 217);OK;tools/matrix-check.mjs, сценарий №1
+button;primary;focus-visible;dark;375;При Tab виден контур 3px (не none);FAIL: tab#14, outline=none 3px;OK: tab#14, outline=solid 3px;OK;tools/matrix-check.mjs, сценарий №2
+button;danger;hover;light;768;Hover danger = токен danger-solid-hover (#971d2a);FAIL: bg=rgb(164, 30, 36);OK: bg=rgb(151, 29, 42);OK;tools/matrix-check.mjs, сценарий №3
+button;secondary;disabled;dark;320;Нативный disabled: клик не срабатывает, opacity .45, cursor not-allowed;FAIL: clicks=0, opacity=0.45, cursor=pointer;OK: clicks=0, opacity=0.45, cursor=not-allowed;OK;tools/matrix-check.mjs, сценарий №4
+field;email;untouched-invalid;light;1440;До взаимодействия рамка нейтральная (нет красной ошибки);FAIL: border=rgb(180, 35, 54);OK: border=rgb(213, 219, 234);OK;tools/matrix-check.mjs, сценарий №5
+field;email;invalid-after-blur;dark;375;После blur: aria-invalid=true и рамка = токен danger;FAIL: aria-invalid=true, border=rgb(180, 35, 54);OK: aria-invalid=true, border=rgb(255, 157, 171);OK;tools/matrix-check.mjs, сценарий №6
+card;featured;long-text;light;320;Карточка не шире экрана 320 px, нет горизонтального скролла;FAIL: card.right=380, scrollWidth=380;OK: card.right=292, scrollWidth=320;OK;tools/matrix-check.mjs, сценарий №7
+card;default;nested-alert;dark;375;Вложенный alert не наследует стили карточки: p = 13.28px и цвет ink;FAIL: font-size=11.04px, color=rgb(188, 200, 220);OK: font-size=13.28px, color=rgb(238, 243, 255);OK;tools/matrix-check.mjs, сценарий №8
+tag;danger;static;light;375;Метка danger: фон danger-bg и текст danger, не стиль кнопки;FAIL: bg=rgb(193, 34, 54), color=rgb(255, 255, 255);OK: bg=rgb(255, 240, 242), color=rgb(187, 40, 58);OK;tools/matrix-check.mjs, сценарий №9
+alert;warning;dark-contrast;dark;375;Контраст текста на warning-alert ≥ 4.5:1;FAIL: text=rgb(17, 24, 39), bg=rgb(87, 66, 35), contrast=1.87;OK: text=rgb(238, 243, 255), bg=rgb(87, 66, 35), contrast=8.56;OK;tools/matrix-check.mjs, сценарий №10
+switch;enabled;keyboard-space;light;375;Tab доходит до переключателя, пробел переключает;FAIL: tab#-1, checked=false;OK: tab#33, checked=true;OK;tools/matrix-check.mjs, сценарий №11
+switch;disabled;tab-skip;dark;375;Заблокированный переключатель пропускается по Tab;OK: reached=false, disabled=true;OK: reached=false, disabled=true;OK;tools/matrix-check.mjs, сценарий №12
+dialog;open;modal-focus;light;1024;Диалог модальный (:modal), фокус Tab не уходит под окно;FAIL: :modal=false, focus inside after 8 Tab=false;OK: :modal=true, focus inside after 8 Tab=true;OK;tools/matrix-check.mjs, сценарий №13
+dialog;closed;escape-focus-return;dark;375;Esc закрывает окно и возвращает фокус на кнопку-триггер;FAIL: open=true, activeElement=#;OK: open=false, activeElement=#open-dialog;OK;tools/matrix-check.mjs, сценарий №14
+button;primary;default;dark;1440;Фон primary берёт токен тёмной темы;FAIL: bg=rgb(41, 57, 168);OK: bg=rgb(144, 166, 255);OK;tools/matrix-check.mjs, сценарий №15
+button;primary;hover;light;1440;Hover primary = accent-hover;FAIL: bg=rgb(41, 57, 168);OK: bg=rgb(35, 68, 190);OK;tools/matrix-check.mjs, сценарий №16
+button;primary;active;light;1440;При нажатии кнопка не смещена (transform none);OK: transform=matrix(1, 0, 0, 1, 0, 0);OK: transform=matrix(1, 0, 0, 1, 0, 0);OK;tools/matrix-check.mjs, сценарий №17
+button;primary;padding-in-workbench;light;1440;Padding кнопки в #workbench совпадает с padding вне стенда (нет утечки vendor);FAIL: workbench=10.4px, hero=20px;OK: workbench=20px, hero=20px;OK;tools/matrix-check.mjs, сценарий №18
+button;primary;border-radius;light;375;Радиус скругления = токен radius-md (12px), глобальный button{} не сбрасывает его;FAIL: radius=0px;OK: radius=12px;OK;tools/matrix-check.mjs, сценарий №19
+button;secondary;default;light;1440;Secondary: рамка = токен border;OK: border=rgb(213, 219, 234);OK: border=rgb(213, 219, 234);OK;tools/matrix-check.mjs, сценарий №20
+button;secondary;hover;dark;1440;Hover secondary = surface-alt;FAIL: bg=rgb(41, 57, 168);OK: bg=rgb(32, 46, 74);OK;tools/matrix-check.mjs, сценарий №21
+button;ghost;default;light;1440;Ghost: прозрачный фон;FAIL: bg=rgb(41, 57, 168);OK: bg=rgba(0, 0, 0, 0);OK;tools/matrix-check.mjs, сценарий №22
+button;ghost;hover;light;1440;Hover ghost = surface-alt;FAIL: bg=rgb(41, 57, 168);OK: bg=rgb(248, 249, 255);OK;tools/matrix-check.mjs, сценарий №23
+button;danger;default;light;1440;Danger: фон = danger-solid (#b42336), без принудительного перекрытия;FAIL: bg=rgb(164, 30, 36);OK: bg=rgb(180, 35, 54);OK;tools/matrix-check.mjs, сценарий №24
+button;danger;default;dark;1440;Danger в тёмной теме берёт тёмный токен;FAIL: bg=rgb(164, 30, 36);OK: bg=rgb(255, 157, 171);OK;tools/matrix-check.mjs, сценарий №25
+button;danger;focus-visible;dark;375;Danger при Tab: виден контур 3px;FAIL: tab#17, outline=none 3px;OK: tab#17, outline=solid 3px;OK;tools/matrix-check.mjs, сценарий №26
+button;danger;contrast;dark;375;Контраст текста danger-кнопки ≥ 4.5:1;OK: contrast=7.53;OK: contrast=8.64;OK;tools/matrix-check.mjs, сценарий №27
+button;primary;contrast;light;1440;Контраст текста primary ≥ 4.5:1;OK: contrast=9.35;OK: contrast=5.85;OK;tools/matrix-check.mjs, сценарий №28
+button;sizes;sm<md<lg;light;1440;Высоты: sm < обычная < lg;OK: sm=35.09, md=44.00, lg=52.00;OK: sm=34.39, md=44.00, lg=53.19;OK;tools/matrix-check.mjs, сценарий №29
+button;primary;disabled;light;1440;Disabled: клик не срабатывает, opacity .45;OK: clicks=0, opacity=0.45;OK: clicks=0, opacity=0.45;OK;tools/matrix-check.mjs, сценарий №30
+button;primary;long-label;light;320;Очень длинный текст кнопки переносится, нет overflow;FAIL: button.right=1166, scrollWidth=1166;OK: button.right=269, scrollWidth=320;OK;tools/matrix-check.mjs, сценарий №31
+field;email;untouched-invalid;dark;375;Тёмная тема: до ввода рамка нейтральная;FAIL: border=rgb(180, 35, 54);OK: border=rgb(61, 75, 102);OK;tools/matrix-check.mjs, сценарий №32
+field;email;valid-after-input;light;1440;После корректного ввода: aria-invalid=false, рамка нейтральная;OK: aria-invalid=false, border=rgb(213, 219, 234);OK: aria-invalid=false, border=rgb(213, 219, 234);OK;tools/matrix-check.mjs, сценарий №33
+field;name;submit-empty;light;1440;Submit пустой формы: обе required-ошибки + сообщение статуса;OK: name=true, email=true, status="Исправьте поля формы.";OK: name=true, email=true, status="Исправьте поля формы.";OK;tools/matrix-check.mjs, сценарий №34
+field;email;focus-visible;light;1440;Фокус поля виден (outline 3px);FAIL: outline=none 3px;OK: outline=solid 3px;OK;tools/matrix-check.mjs, сценарий №35
+field;email;focus-visible;dark;375;Фокус поля виден в тёмной теме;FAIL: outline=none 3px;OK: outline=solid 3px;OK;tools/matrix-check.mjs, сценарий №36
+field;email;width;light;320;Поле не шире экрана 320 px;FAIL: input.right=348;OK: input.right=292;OK;tools/matrix-check.mjs, сценарий №37
+field;email;error-text;light;375;Текст ошибки скрыт до взаимодействия и виден после blur;FAIL: ошибка: locator.evaluate: Timeout 30000ms exceeded.;OK: до=none, после blur=block;OK;tools/matrix-check.mjs, сценарий №38
+field;textarea;default;light;375;Textarea не выходит за контейнер;OK: textarea.right=348;OK: textarea.right=347;OK;tools/matrix-check.mjs, сценарий №39
+card;default;p-font-size;light;1440;Текст карточки .82rem (13.12px), vendor не уменьшает до .69rem;FAIL: font-size=11.04px;OK: font-size=13.12px;OK;tools/matrix-check.mjs, сценарий №40
+card;featured;border;light;1440;Featured: рамка = токен accent;OK: border=rgb(54, 89, 217);OK: border=rgb(54, 89, 217);OK;tools/matrix-check.mjs, сценарий №41
+card;default;grid-2col;light;1024;На 1024 карточки в 2 колонки;OK: columns=2;OK: columns=2;OK;tools/matrix-check.mjs, сценарий №42
+card;default;mobile-1col;light;375;На 375 карточки в 1 колонку без overflow;FAIL: columns=1, scrollWidth=380;OK: columns=1, scrollWidth=375;OK;tools/matrix-check.mjs, сценарий №43
+card;default;nested-alert-color;light;1440;Текст вложенного alert не окрашен в muted карточки;FAIL: color=rgb(86, 100, 125);OK: color=rgb(24, 35, 63);OK;tools/matrix-check.mjs, сценарий №44
+tag;danger;static;dark;1440;Danger-метка в тёмной теме: фон danger-bg;FAIL: bg=rgb(193, 34, 54);OK: bg=rgb(87, 38, 53);OK;tools/matrix-check.mjs, сценарий №45
+tag;neutral;hover;light;1440;Метка не интерактивна: cursor не pointer, filter none;FAIL: cursor=pointer, filter=brightness(0.94);OK: cursor=auto, filter=none;OK;tools/matrix-check.mjs, сценарий №46
+tag;success;in-card-padding;light;1440;Padding метки в карточке = padding метки вне карточки;OK: в карточке=16px, вне=16px;OK: в карточке=10.4px, вне=10.4px;OK;tools/matrix-check.mjs, сценарий №47
+tag;success;default;dark;375;Success-метка: фон success-bg тёмной темы;OK: bg=rgb(23, 68, 56);OK: bg=rgb(23, 68, 56);OK;tools/matrix-check.mjs, сценарий №48
+tag;in-card;danger-independent;light;375;Danger-метка в карточке не получает фон кнопки (#c12236);FAIL: bg=rgb(193, 34, 54);OK: bg=rgb(255, 240, 242);OK;tools/matrix-check.mjs, сценарий №49
+alert;info;dark-contrast;dark;375;Контраст info-alert ≥ 4.5:1;FAIL: contrast=1.57;OK: contrast=10.14;OK;tools/matrix-check.mjs, сценарий №50
+alert;danger;light-contrast;light;1440;Контраст danger-alert ≥ 4.5:1;OK: contrast=5.92;OK: contrast=14.06;OK;tools/matrix-check.mjs, сценарий №51
+alert;danger;background;light;1440;Danger-alert: фон = danger-bg (без глобального .is-danger);FAIL: bg=rgb(193, 34, 54);OK: bg=rgb(255, 240, 242);OK;tools/matrix-check.mjs, сценарий №52
+alert;success;dismiss-restore;light;375;Закрытие убирает уведомление (4→3), «Восстановить» возвращает (→4);OK: 4→3→4;OK: 4→3→4;OK;tools/matrix-check.mjs, сценарий №53
+alert;info;dismiss-focus;light;1440;После закрытия фокус не теряется (не уходит на body);FAIL: activeElement=BODY;OK: activeElement=BUTTON;OK;tools/matrix-check.mjs, сценарий №54
+switch;enabled;tab-reachable;dark;1440;Переключатель в порядке Tab достижим;FAIL: достигнут с Tab#-1;OK: достигнут с Tab#35;OK;tools/matrix-check.mjs, сценарий №55
+switch;enabled;focus-visible;light;1440;Фокус переключателя виден (контур 3px на дорожке);FAIL: tab#-1, track outline=n/a n/a;OK: tab#36, track outline=solid 3px;OK;tools/matrix-check.mjs, сценарий №56
+switch;checked;track-accent;light;1440;Включённая дорожка = accent;OK: bg=rgb(54, 89, 217);OK: bg=rgb(54, 89, 217);OK;tools/matrix-check.mjs, сценарий №57
+switch;off;track-contrast;light;1440;Контраст выключенной дорожки с фоном ≥ 3:1 (WCAG 1.4.11);FAIL: contrast=2.03;OK: contrast=4.22;OK;tools/matrix-check.mjs, сценарий №58
+switch;disabled;state;light;1440;Disabled: нативный атрибут, дорожка opacity .4;OK: disabled=true, opacity=0.4;OK: disabled=true, opacity=0.4;OK;tools/matrix-check.mjs, сценарий №59
+switch;enabled;toggle-feedback;light;375;Space меняет состояние и обновляет статус-сообщение;FAIL: status="Проверьте Tab и пробел на активных переключателях.";OK: status="Автосохранение изменений: включено";OK;tools/matrix-check.mjs, сценарий №60
+dialog;open;modal-state;dark;1440;Окно открыто через showModal (:modal);FAIL: :modal=false;OK: :modal=true;OK;tools/matrix-check.mjs, сценарий №61
+dialog;open;accessible-name;light;1440;У диалога есть доступное имя;OK: aria-labelledby=dialog-title;OK: aria-labelledby=dialog-title;OK;tools/matrix-check.mjs, сценарий №62
+dialog;open;save-closes;light;375;Кнопка «Сохранить» закрывает окно, returnValue=save;OK: open=false, returnValue=save;OK: open=false, returnValue=save;OK;tools/matrix-check.mjs, сценарий №63
+dialog;open;width;light;320;Диалог помещается в экран 320 px;OK: left=13, right=307;OK: left=19, right=301;OK;tools/matrix-check.mjs, сценарий №64
+layout;page;no-horizontal-overflow;light;320;Нет горизонтального скролла страницы;FAIL: scrollWidth=380, innerWidth=320;OK: scrollWidth=320, innerWidth=320;OK;tools/matrix-check.mjs, сценарий №65
+layout;page;no-horizontal-overflow;light;375;Нет горизонтального скролла страницы;FAIL: scrollWidth=380, innerWidth=375;OK: scrollWidth=375, innerWidth=375;OK;tools/matrix-check.mjs, сценарий №66
+layout;page;no-horizontal-overflow;light;768;Нет горизонтального скролла страницы;OK: scrollWidth=768, innerWidth=768;OK: scrollWidth=768, innerWidth=768;OK;tools/matrix-check.mjs, сценарий №67
+layout;page;no-horizontal-overflow;light;1024;Нет горизонтального скролла страницы;OK: scrollWidth=1024, innerWidth=1024;OK: scrollWidth=1024, innerWidth=1024;OK;tools/matrix-check.mjs, сценарий №68
+layout;page;no-horizontal-overflow;light;1440;Нет горизонтального скролла страницы;OK: scrollWidth=1440, innerWidth=1440;OK: scrollWidth=1440, innerWidth=1440;OK;tools/matrix-check.mjs, сценарий №69
+layout;page;no-horizontal-overflow;light;1920;Нет горизонтального скролла страницы;OK: scrollWidth=1920, innerWidth=1920;OK: scrollWidth=1920, innerWidth=1920;OK;tools/matrix-check.mjs, сценарий №70
+layout;page;overflow-dark;dark;320;Тёмная тема на 320 px: нет горизонтального скролла;FAIL: scrollWidth=380, innerWidth=320;OK: scrollWidth=320, innerWidth=320;OK;tools/matrix-check.mjs, сценарий №71
+legacy;widget;preserved;light;1440;Vendor-виджет сохранён: шрифт Georgia, пунктирная рамка 2px, свой цвет кнопки;OK: font=Georgia, serif, border=2px dashed, action bg=rgb(36, 59, 107);OK: font=Georgia, serif, border=2px dashed, action bg=rgb(36, 59, 107);OK;tools/matrix-check.mjs, сценарий №72
+legacy;widget;isolated;light;1440;Vendor не влияет на библиотеку: фокус-обводка input и радиус кнопок вне виджета;OK: input outline=3px, button radius=12px;OK: input outline=3px, button radius=12px;OK;tools/matrix-check.mjs, сценарий №73
+theme;toggle;switch-theme;light;1440;Кнопка темы: data-theme=dark, aria-pressed=true, цвета меняются;OK: theme=dark, pressed=true;OK: theme=dark, pressed=true;OK;tools/matrix-check.mjs, сценарий №74
+motion;button;reduced-motion;light;1440;prefers-reduced-motion: переходы кнопки практически отключены;FAIL: transition-duration=0.16s, 0.16s, 0.16s;OK: transition-duration=1e-05s;OK;tools/matrix-check.mjs, сценарий №75
+motion;button;reduced-motion-hover;light;1440;prefers-reduced-motion: hover не двигает кнопку;FAIL: transform=matrix(1, 0, 0, 1, 0, -1);OK: transform=none;OK;tools/matrix-check.mjs, сценарий №76
+a11y;skip-link;keyboard;light;1440;Первый Tab открывает skip-link «Перейти к компонентам»;OK: focus="Перейти к компонентам", top=16;OK: focus="Перейти к компонентам", top=16;OK;tools/matrix-check.mjs, сценарий №77

@@ -1,6 +1,11 @@
-/* ARCHITECTURE ENTRY POINT. CAUTION: an intentionally unsafe import exists below. */
+/* ARCHITECTURE ENTRY POINT.
+   Порядок слоёв объявлен явно и задаёт приоритет источников (от слабого к сильному):
+   reset < legacy < tokens < base < components < states < utilities.
+   Все файлы подключены ТОЛЬКО через layer(): unlayered-стили всегда сильнее любого слоя
+   и ломали бы контракт библиотеки. Чужой CSS (legacy) лежит в самом слабом слое после reset. */
 @layer reset, legacy, tokens, base, components, states, utilities;
-@import url('./legacy.css'); /* TODO: investigate unlayered precedence */
+@import url('./reset.css') layer(reset);
+@import url('./legacy.css') layer(legacy);
 @import url('./tokens.css') layer(tokens);
 @import url('./base.css') layer(base);
 @import url('./components.css') layer(components);

@@ -1,0 +1,6 @@
+/* RESET: минимальная нормализация с нулевой специфичностью (:where). */
+:where(*, *::before, *::after) { box-sizing: border-box; }
+:where(body) { margin: 0; }
+:where(button, input, textarea) { font: inherit; }
+:where(h1, h2, h3, p) { margin-block-start: 0; }
+:where([hidden]) { display: none; }

@@ -4,3 +4,8 @@
   .site-header__actions .ui-button { width: 100%; }
   .hero__actions .ui-button { width: 100%; }
 }
+/* Глобальный режим reduced motion: последний слой, поэтому перекрывает переходы компонентов без принудительных приоритетов. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms; animation-duration: 0.01ms; animation-iteration-count: 1; }
+}

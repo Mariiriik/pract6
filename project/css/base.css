@@ -1,20 +1,17 @@
-:where(*, *::before, *::after) { box-sizing: border-box; }
+/* BASE: каркас страницы стенда (шапка, hero, сетка). Reset вынесен в reset.css. */
 :where(html) { scroll-behavior: smooth; }
-:where(body) { margin: 0; font: 400 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--color-canvas); color: var(--color-ink); }
-:where(button, input, textarea) { font: inherit; }
+:where(body) { font: 400 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--color-canvas); color: var(--color-ink); }
 :where(button) { cursor: pointer; }
 :where(a) { color: inherit; }
-:where(h1, h2, h3, p) { margin-block-start: 0; }
 :where(h2) { line-height: 1.2; }
 :where(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-:where([hidden]) { display: none; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 200; padding: .7rem; background: var(--color-surface); }
 .skip-link:focus { top: 1rem; }
 .shell { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
 .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .site-header__content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; gap: .6rem; line-height: 1.1; font-size: 1.1rem; font-weight: 800; letter-spacing: .02em; }
-.brand__mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .7rem; color: white; background: #3158d2; }
+.brand__mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .7rem; color: var(--color-accent-ink); background: var(--color-accent); }
 .brand small { display: block; font-size: .65rem; font-weight: 500; color: var(--color-muted); letter-spacing: .08em; margin-top: .25rem; }
 .nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .9rem; color: var(--color-muted); }
 .nav a { text-decoration: none; }
@@ -57,7 +54,8 @@
 .incident-grid p { color: var(--color-muted); font-size: .82rem; margin: 0; }
 .legacy-zone { padding: 2rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: 3.5rem; }
 .legacy-zone > p { color: var(--color-muted); }
-.legacy-widget { padding: 1.1rem; background: #edf1f7; color: #1d2b3e; border: 1px solid #bdc6d3; max-width: 32rem; }
+/* Рамку и шрифт задаёт vendor-слой legacy: здесь только место виджета на странице. */
+.legacy-widget { padding: 1.1rem; background: #edf1f7; color: #1d2b3e; max-width: 32rem; }
 .legacy-widget h3 { margin: 0; }
 .legacy-widget p { font-size: .86rem; }
 .site-footer { padding-block: 1.5rem; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .78rem; }
